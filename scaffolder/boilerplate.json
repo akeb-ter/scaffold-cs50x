@@ -1,0 +1,509 @@
+{
+  "_comment": {
+    "notice": "This file was generated with Antigravity (Google DeepMind).",
+    "model": "Gemini 4 Hydrogen (High)",
+    "created_at": "2026-11-16T09:59:23+08:00",
+    "details": "Language-keyed boilerplate catalog for cs50x-final scaffolder covering 8 languages (c, cpp, python, javascript, typescript, java, go, rust) with 3 presets each (24 total), tab-indented Makefiles, extra_files arrays ({dir, filename, content}), commands, and {{project_name}} placeholders."
+  },
+  "c": [
+    {
+      "preset": "basic",
+      "description": "Minimal C starter program with a Makefile.",
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n\nint main(void) {\n    printf(\"Hello from {{project_name}}!\\n\");\n    return 0;\n}\n",
+      "makefile": "CC = gcc\nCFLAGS = -Wall -Wextra -std=c11\nTARGET = {{project_name}}\n\n.PHONY: all run clean\n\nall: $(TARGET)\n\n$(TARGET): main.c\n\t$(CC) $(CFLAGS) -o $(TARGET) main.c\n\nrun: $(TARGET)\n\t./$(TARGET)\n\nclean:\n\trm -f $(TARGET)\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "make",
+        "run": "make run"
+      }
+    },
+    {
+      "preset": "cli",
+      "description": "C command-line application template with argument parsing.",
+      "filename": "main.c",
+      "code": "#include <stdio.h>\n#include <string.h>\n\nstatic void print_help(const char *prog) {\n    printf(\"Usage: %s [--help] [--name <name>]\\n\", prog);\n}\n\nint main(int argc, char *argv[]) {\n    const char *name = \"world\";\n\n    for (int i = 1; i < argc; i++) {\n        if (strcmp(argv[i], \"--help\") == 0 || strcmp(argv[i], \"-h\") == 0) {\n            print_help(argv[0]);\n            return 0;\n        } else if (strcmp(argv[i], \"--name\") == 0 && i + 1 < argc) {\n            name = argv[++i];\n        } else {\n            fprintf(stderr, \"Unknown option: %s\\n\", argv[i]);\n            print_help(argv[0]);\n            return 1;\n        }\n    }\n\n    printf(\"[{{project_name}}] Hello, %s!\\n\", name);\n    return 0;\n}\n",
+      "makefile": "CC = gcc\nCFLAGS = -Wall -Wextra -std=c11\nTARGET = {{project_name}}\n\n.PHONY: all run clean\n\nall: $(TARGET)\n\n$(TARGET): main.c\n\t$(CC) $(CFLAGS) -o $(TARGET) main.c\n\nrun: $(TARGET)\n\t./$(TARGET) --help\n\nclean:\n\trm -f $(TARGET)\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "make",
+        "run": "./{{project_name}} --help"
+      }
+    },
+    {
+      "preset": "project",
+      "description": "Multi-file C project layout with include/ and src/ directories.",
+      "filename": "src/main.c",
+      "code": "#include \"app.h\"\n\nint main(void) {\n    app_greet(\"{{project_name}}\");\n    return 0;\n}\n",
+      "makefile": "CC = gcc\nCFLAGS = -Wall -Wextra -std=c11 -Iinclude\nTARGET = {{project_name}}\nSRCS = src/main.c src/app.c\nOBJS = $(SRCS:.c=.o)\n\n.PHONY: all run clean\n\nall: $(TARGET)\n\n$(TARGET): $(OBJS)\n\t$(CC) $(CFLAGS) -o $(TARGET) $(OBJS)\n\nsrc/%.o: src/%.c\n\t$(CC) $(CFLAGS) -c $< -o $@\n\nrun: $(TARGET)\n\t./$(TARGET)\n\nclean:\n\trm -f $(OBJS) $(TARGET)\n",
+      "extra_files": [
+        {
+          "dir": "include",
+          "filename": "app.h",
+          "content": "#ifndef APP_H\n#define APP_H\n\nvoid app_greet(const char *project_name);\n\n#endif\n"
+        },
+        {
+          "dir": "src",
+          "filename": "app.c",
+          "content": "#include <stdio.h>\n#include \"app.h\"\n\nvoid app_greet(const char *project_name) {\n    printf(\"Welcome to %s!\\n\", project_name);\n}\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA structured multi-file C project.\n\n## Build & Run\n\n```sh\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": null,
+        "build": "make",
+        "run": "make run"
+      }
+    }
+  ],
+  "cpp": [
+    {
+      "preset": "basic",
+      "description": "Minimal C++17 starter program with a Makefile.",
+      "filename": "main.cpp",
+      "code": "#include <iostream>\n\nint main() {\n    std::cout << \"Hello from {{project_name}}!\\n\";\n    return 0;\n}\n",
+      "makefile": "CXX = g++\nCXXFLAGS = -Wall -Wextra -std=c++17\nTARGET = {{project_name}}\n\n.PHONY: all run clean\n\nall: $(TARGET)\n\n$(TARGET): main.cpp\n\t$(CXX) $(CXXFLAGS) -o $(TARGET) main.cpp\n\nrun: $(TARGET)\n\t./$(TARGET)\n\nclean:\n\trm -f $(TARGET)\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "make",
+        "run": "make run"
+      }
+    },
+    {
+      "preset": "cli",
+      "description": "C++17 command-line application template with argument parsing.",
+      "filename": "main.cpp",
+      "code": "#include <iostream>\n#include <string>\n#include <string_view>\n\nvoid print_help(std::string_view prog) {\n    std::cout << \"Usage: \" << prog << \" [--help] [--name <name>]\\n\";\n}\n\nint main(int argc, char* argv[]) {\n    std::string name = \"world\";\n\n    for (int i = 1; i < argc; ++i) {\n        std::string_view arg = argv[i];\n        if (arg == \"--help\" || arg == \"-h\") {\n            print_help(argv[0]);\n            return 0;\n        } else if (arg == \"--name\" && i + 1 < argc) {\n            name = argv[++i];\n        } else {\n            std::cerr << \"Unknown option: \" << arg << \"\\n\";\n            print_help(argv[0]);\n            return 1;\n        }\n    }\n\n    std::cout << \"[{{project_name}}] Hello, \" << name << \"!\\n\";\n    return 0;\n}\n",
+      "makefile": "CXX = g++\nCXXFLAGS = -Wall -Wextra -std=c++17\nTARGET = {{project_name}}\n\n.PHONY: all run clean\n\nall: $(TARGET)\n\n$(TARGET): main.cpp\n\t$(CXX) $(CXXFLAGS) -o $(TARGET) main.cpp\n\nrun: $(TARGET)\n\t./$(TARGET) --help\n\nclean:\n\trm -f $(TARGET)\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "make",
+        "run": "./{{project_name}} --help"
+      }
+    },
+    {
+      "preset": "project",
+      "description": "Multi-file C++17 project layout with include/ and src/ directories.",
+      "filename": "src/main.cpp",
+      "code": "#include \"app.hpp\"\n\nint main() {\n    app::greet(\"{{project_name}}\");\n    return 0;\n}\n",
+      "makefile": "CXX = g++\nCXXFLAGS = -Wall -Wextra -std=c++17 -Iinclude\nTARGET = {{project_name}}\nSRCS = src/main.cpp src/app.cpp\nOBJS = $(SRCS:.cpp=.o)\n\n.PHONY: all run clean\n\nall: $(TARGET)\n\n$(TARGET): $(OBJS)\n\t$(CXX) $(CXXFLAGS) -o $(TARGET) $(OBJS)\n\nsrc/%.o: src/%.cpp\n\t$(CXX) $(CXXFLAGS) -c $< -o $@\n\nrun: $(TARGET)\n\t./$(TARGET)\n\nclean:\n\trm -f $(OBJS) $(TARGET)\n",
+      "extra_files": [
+        {
+          "dir": "include",
+          "filename": "app.hpp",
+          "content": "#pragma once\n#include <string_view>\n\nnamespace app {\nvoid greet(std::string_view project_name);\n}\n"
+        },
+        {
+          "dir": "src",
+          "filename": "app.cpp",
+          "content": "#include \"app.hpp\"\n#include <iostream>\n\nnamespace app {\nvoid greet(std::string_view project_name) {\n    std::cout << \"Welcome to \" << project_name << \"!\\n\";\n}\n}\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA structured multi-file C++17 project.\n\n## Build & Run\n\n```sh\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": null,
+        "build": "make",
+        "run": "make run"
+      }
+    }
+  ],
+  "python": [
+    {
+      "preset": "basic",
+      "description": "Minimal Python starter script with a Makefile.",
+      "filename": "main.py",
+      "code": "def main() -> None:\n    print(\"Hello from {{project_name}}!\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "makefile": "PYTHON ?= python3\n\n.PHONY: build run clean\n\nbuild:\n\t$(PYTHON) -m py_compile main.py\n\nrun:\n\t$(PYTHON) main.py\n\nclean:\n\trm -rf __pycache__ *.pyc\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "python3 -m py_compile main.py",
+        "run": "python3 main.py"
+      }
+    },
+    {
+      "preset": "cli",
+      "description": "Python CLI starter using argparse.",
+      "filename": "main.py",
+      "code": "import argparse\n\n\ndef parse_args() -> argparse.Namespace:\n    parser = argparse.ArgumentParser(prog=\"{{project_name}}\", description=\"{{project_name}} CLI\")\n    parser.add_argument(\"--name\", default=\"world\", help=\"Name to greet\")\n    return parser.parse_args()\n\n\ndef main() -> None:\n    args = parse_args()\n    print(f\"[{{project_name}}] Hello, {args.name}!\")\n\n\nif __name__ == \"__main__\":\n    main()\n",
+      "makefile": "PYTHON ?= python3\n\n.PHONY: build run clean\n\nbuild:\n\t$(PYTHON) -m py_compile main.py\n\nrun:\n\t$(PYTHON) main.py --help\n\nclean:\n\trm -rf __pycache__ *.pyc\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "python3 -m py_compile main.py",
+        "run": "python3 main.py --help"
+      }
+    },
+    {
+      "preset": "web",
+      "description": "Python web app starter using Flask.",
+      "filename": "app.py",
+      "code": "from flask import Flask, jsonify, render_template\n\napp = Flask(__name__)\n\n\n@app.route(\"/\")\ndef index():\n    return render_template(\"index.html\", project_name=\"{{project_name}}\")\n\n\n@app.route(\"/health\")\ndef health():\n    return jsonify({\"status\": \"ok\", \"app\": \"{{project_name}}\"})\n\n\nif __name__ == \"__main__\":\n    app.run(debug=True, port=5000)\n",
+      "makefile": "PYTHON ?= python3\nPIP ?= pip\n\n.PHONY: install build run clean\n\ninstall:\n\t$(PIP) install -r requirements.txt\n\nbuild:\n\t$(PYTHON) -m py_compile app.py\n\nrun:\n\t$(PYTHON) app.py\n\nclean:\n\trm -rf __pycache__ *.pyc\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "requirements.txt",
+          "content": "flask>=3.0.0\n"
+        },
+        {
+          "dir": "templates",
+          "filename": "index.html",
+          "content": "<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>{{ project_name }}</title>\n</head>\n<body>\n    <h1>Welcome to {{ project_name }}</h1>\n</body>\n</html>\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA Flask web application.\n\n## Setup & Run\n\n```sh\nmake install\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": "pip install -r requirements.txt",
+        "build": "python3 -m py_compile app.py",
+        "run": "python3 app.py"
+      }
+    }
+  ],
+  "javascript": [
+    {
+      "preset": "basic",
+      "description": "Minimal Node.js starter script with a Makefile.",
+      "filename": "index.js",
+      "code": "function main() {\n  console.log(\"Hello from {{project_name}}!\");\n}\n\nmain();\n",
+      "makefile": "NODE ?= node\n\n.PHONY: build run clean\n\nbuild:\n\t$(NODE) --check index.js\n\nrun:\n\t$(NODE) index.js\n\nclean:\n\trm -rf node_modules\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "node --check index.js",
+        "run": "node index.js"
+      }
+    },
+    {
+      "preset": "cli",
+      "description": "Node.js CLI starter using built-in node:util parseArgs.",
+      "filename": "index.js",
+      "code": "const { parseArgs } = require(\"node:util\");\n\nconst { values } = parseArgs({\n  options: {\n    name: { type: \"string\", short: \"n\", default: \"world\" },\n    help: { type: \"boolean\", short: \"h\", default: false },\n  },\n});\n\nif (values.help) {\n  console.log(\"Usage: node index.js [--help] [--name <name>]\");\n  process.exit(0);\n}\n\nconsole.log(`[{{project_name}}] Hello, ${values.name}!`);\n",
+      "makefile": "NODE ?= node\n\n.PHONY: build run clean\n\nbuild:\n\t$(NODE) --check index.js\n\nrun:\n\t$(NODE) index.js --help\n\nclean:\n\trm -rf node_modules\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "node --check index.js",
+        "run": "node index.js --help"
+      }
+    },
+    {
+      "preset": "web",
+      "description": "Node.js web server starter using Express.",
+      "filename": "server.js",
+      "code": "const express = require(\"express\");\n\nconst app = express();\nconst PORT = process.env.PORT || 3000;\n\napp.use(express.json());\n\napp.get(\"/\", (req, res) => {\n  res.json({ message: \"Welcome to {{project_name}}!\" });\n});\n\napp.get(\"/health\", (req, res) => {\n  res.json({ status: \"ok\", app: \"{{project_name}}\" });\n});\n\napp.listen(PORT, () => {\n  console.log(`{{project_name}} listening on http://localhost:${PORT}`);\n});\n",
+      "makefile": "NODE ?= node\nNPM ?= npm\n\n.PHONY: install build run clean\n\ninstall:\n\t$(NPM) install\n\nbuild:\n\t$(NODE) --check server.js\n\nrun:\n\t$(NODE) server.js\n\nclean:\n\trm -rf node_modules\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "package.json",
+          "content": "{\n  \"name\": \"{{project_name}}\",\n  \"version\": \"1.0.0\",\n  \"main\": \"server.js\",\n  \"scripts\": {\n    \"start\": \"node server.js\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.21.0\"\n  }\n}\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nAn Express web server.\n\n## Setup & Run\n\n```sh\nmake install\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": "npm install",
+        "build": "node --check server.js",
+        "run": "node server.js"
+      }
+    }
+  ],
+  "typescript": [
+    {
+      "preset": "basic",
+      "description": "Minimal TypeScript starter project with tsconfig.json and Makefile.",
+      "filename": "src/index.ts",
+      "code": "function greet(projectName: string): string {\n  return `Hello from ${projectName}!`;\n}\n\nconsole.log(greet(\"{{project_name}}\"));\n",
+      "makefile": "NPM ?= npm\nNODE ?= node\n\n.PHONY: install build run clean\n\ninstall:\n\t$(NPM) install\n\nbuild:\n\t$(NPM) run build\n\nrun: build\n\t$(NODE) dist/index.js\n\nclean:\n\trm -rf dist node_modules\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "package.json",
+          "content": "{\n  \"name\": \"{{project_name}}\",\n  \"version\": \"1.0.0\",\n  \"main\": \"dist/index.js\",\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"node dist/index.js\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^22.0.0\",\n    \"typescript\": \"^5.6.0\"\n  }\n}\n"
+        },
+        {
+          "dir": "",
+          "filename": "tsconfig.json",
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"commonjs\",\n    \"rootDir\": \"src\",\n    \"outDir\": \"dist\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src\"]\n}\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA basic TypeScript project.\n\n## Setup & Run\n\n```sh\nmake install\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": "npm install",
+        "build": "npm run build",
+        "run": "npm start"
+      }
+    },
+    {
+      "preset": "cli",
+      "description": "Typed Node.js CLI starter in TypeScript.",
+      "filename": "src/index.ts",
+      "code": "import { parseArgs } from \"node:util\";\n\nconst { values } = parseArgs({\n  options: {\n    name: { type: \"string\", short: \"n\", default: \"world\" },\n    help: { type: \"boolean\", short: \"h\", default: false },\n  },\n});\n\nif (values.help) {\n  console.log(\"Usage: node dist/index.js [--help] [--name <name>]\");\n  process.exit(0);\n}\n\nconsole.log(`[{{project_name}}] Hello, ${values.name}!`);\n",
+      "makefile": "NPM ?= npm\nNODE ?= node\n\n.PHONY: install build run clean\n\ninstall:\n\t$(NPM) install\n\nbuild:\n\t$(NPM) run build\n\nrun: build\n\t$(NODE) dist/index.js --help\n\nclean:\n\trm -rf dist node_modules\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "package.json",
+          "content": "{\n  \"name\": \"{{project_name}}\",\n  \"version\": \"1.0.0\",\n  \"main\": \"dist/index.js\",\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"node dist/index.js\"\n  },\n  \"devDependencies\": {\n    \"@types/node\": \"^22.0.0\",\n    \"typescript\": \"^5.6.0\"\n  }\n}\n"
+        },
+        {
+          "dir": "",
+          "filename": "tsconfig.json",
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"commonjs\",\n    \"rootDir\": \"src\",\n    \"outDir\": \"dist\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src\"]\n}\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA TypeScript CLI application.\n\n## Setup & Run\n\n```sh\nmake install\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": "npm install",
+        "build": "npm run build",
+        "run": "node dist/index.js --help"
+      }
+    },
+    {
+      "preset": "web",
+      "description": "TypeScript web server starter using Express.",
+      "filename": "src/server.ts",
+      "code": "import express, { Request, Response } from \"express\";\n\nconst app = express();\nconst PORT = process.env.PORT || 3000;\n\napp.use(express.json());\n\napp.get(\"/\", (_req: Request, res: Response) => {\n  res.json({ message: \"Welcome to {{project_name}}!\" });\n});\n\napp.get(\"/health\", (_req: Request, res: Response) => {\n  res.json({ status: \"ok\", app: \"{{project_name}}\" });\n});\n\napp.listen(PORT, () => {\n  console.log(`{{project_name}} listening on http://localhost:${PORT}`);\n});\n",
+      "makefile": "NPM ?= npm\nNODE ?= node\n\n.PHONY: install build run clean\n\ninstall:\n\t$(NPM) install\n\nbuild:\n\t$(NPM) run build\n\nrun: build\n\t$(NODE) dist/server.js\n\nclean:\n\trm -rf dist node_modules\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "package.json",
+          "content": "{\n  \"name\": \"{{project_name}}\",\n  \"version\": \"1.0.0\",\n  \"main\": \"dist/server.js\",\n  \"scripts\": {\n    \"build\": \"tsc\",\n    \"start\": \"node dist/server.js\"\n  },\n  \"dependencies\": {\n    \"express\": \"^4.21.0\"\n  },\n  \"devDependencies\": {\n    \"@types/express\": \"^5.0.0\",\n    \"@types/node\": \"^22.0.0\",\n    \"typescript\": \"^5.6.0\"\n  }\n}\n"
+        },
+        {
+          "dir": "",
+          "filename": "tsconfig.json",
+          "content": "{\n  \"compilerOptions\": {\n    \"target\": \"ES2022\",\n    \"module\": \"commonjs\",\n    \"rootDir\": \"src\",\n    \"outDir\": \"dist\",\n    \"strict\": true,\n    \"esModuleInterop\": true,\n    \"skipLibCheck\": true\n  },\n  \"include\": [\"src\"]\n}\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA TypeScript Express web server.\n\n## Setup & Run\n\n```sh\nmake install\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": "npm install",
+        "build": "npm run build",
+        "run": "npm start"
+      }
+    }
+  ],
+  "java": [
+    {
+      "preset": "basic",
+      "description": "Minimal Java starter program with a Makefile.",
+      "filename": "Main.java",
+      "code": "public class Main {\n    public static void main(String[] args) {\n        System.out.println(\"Hello from {{project_name}}!\");\n    }\n}\n",
+      "makefile": "JAVAC = javac\nJAVA = java\nOUT = out\n\n.PHONY: all run clean\n\nall: $(OUT)/Main.class\n\n$(OUT)/Main.class: Main.java\n\tmkdir -p $(OUT)\n\t$(JAVAC) -d $(OUT) Main.java\n\nrun: all\n\t$(JAVA) -cp $(OUT) Main\n\nclean:\n\trm -rf $(OUT)\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "make",
+        "run": "make run"
+      }
+    },
+    {
+      "preset": "cli",
+      "description": "Java command-line application template with argument parsing.",
+      "filename": "Main.java",
+      "code": "public class Main {\n    private static void printHelp() {\n        System.out.println(\"Usage: java -cp out Main [--help] [--name <name>]\");\n    }\n\n    public static void main(String[] args) {\n        String name = \"world\";\n\n        for (int i = 0; i < args.length; i++) {\n            if (\"--help\".equals(args[i]) || \"-h\".equals(args[i])) {\n                printHelp();\n                return;\n            } else if (\"--name\".equals(args[i]) && i + 1 < args.length) {\n                name = args[++i];\n            } else {\n                System.err.println(\"Unknown option: \" + args[i]);\n                printHelp();\n                System.exit(1);\n            }\n        }\n\n        System.out.println(\"[{{project_name}}] Hello, \" + name + \"!\");\n    }\n}\n",
+      "makefile": "JAVAC = javac\nJAVA = java\nOUT = out\n\n.PHONY: all run clean\n\nall: $(OUT)/Main.class\n\n$(OUT)/Main.class: Main.java\n\tmkdir -p $(OUT)\n\t$(JAVAC) -d $(OUT) Main.java\n\nrun: all\n\t$(JAVA) -cp $(OUT) Main --help\n\nclean:\n\trm -rf $(OUT)\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "make",
+        "run": "java -cp out Main --help"
+      }
+    },
+    {
+      "preset": "web",
+      "description": "Java HTTP server starter using the built-in HttpServer API.",
+      "filename": "Main.java",
+      "code": "import com.sun.net.httpserver.HttpServer;\nimport java.io.IOException;\nimport java.io.OutputStream;\nimport java.net.InetSocketAddress;\nimport java.nio.charset.StandardCharsets;\n\npublic class Main {\n    public static void main(String[] args) throws IOException {\n        int port = 8080;\n        HttpServer server = HttpServer.create(new InetSocketAddress(port), 0);\n\n        server.createContext(\"/\", exchange -> {\n            byte[] response = \"{\\\"message\\\":\\\"Welcome to {{project_name}}!\\\"}\".getBytes(StandardCharsets.UTF_8);\n            exchange.getResponseHeaders().set(\"Content-Type\", \"application/json\");\n            exchange.sendResponseHeaders(200, response.length);\n            try (OutputStream os = exchange.getResponseBody()) {\n                os.write(response);\n            }\n        });\n\n        server.createContext(\"/health\", exchange -> {\n            byte[] response = \"{\\\"status\\\":\\\"ok\\\"}\".getBytes(StandardCharsets.UTF_8);\n            exchange.getResponseHeaders().set(\"Content-Type\", \"application/json\");\n            exchange.sendResponseHeaders(200, response.length);\n            try (OutputStream os = exchange.getResponseBody()) {\n                os.write(response);\n            }\n        });\n\n        server.setExecutor(null);\n        System.out.println(\"{{project_name}} listening on http://localhost:\" + port);\n        server.start();\n    }\n}\n",
+      "makefile": "JAVAC = javac\nJAVA = java\nOUT = out\n\n.PHONY: all run clean\n\nall: $(OUT)/Main.class\n\n$(OUT)/Main.class: Main.java\n\tmkdir -p $(OUT)\n\t$(JAVAC) -d $(OUT) Main.java\n\nrun: all\n\t$(JAVA) -cp $(OUT) Main\n\nclean:\n\trm -rf $(OUT)\n",
+      "extra_files": [],
+      "commands": {
+        "setup": null,
+        "build": "make",
+        "run": "make run"
+      }
+    }
+  ],
+  "go": [
+    {
+      "preset": "basic",
+      "description": "Minimal Go starter program with go.mod and a Makefile.",
+      "filename": "main.go",
+      "code": "package main\n\nimport \"fmt\"\n\nfunc main() {\n\tfmt.Println(\"Hello from {{project_name}}!\")\n}\n",
+      "makefile": "BINARY = bin/{{project_name}}\n\n.PHONY: build run clean\n\nbuild:\n\tgo build -o $(BINARY) .\n\nrun:\n\tgo run .\n\nclean:\n\trm -rf bin\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "go.mod",
+          "content": "module {{project_name}}\n\ngo 1.22\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA basic Go project.\n\n## Run\n\n```sh\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": null,
+        "build": "go build -o bin/{{project_name}} .",
+        "run": "go run ."
+      }
+    },
+    {
+      "preset": "cli",
+      "description": "Go command-line application starter using the standard flag package.",
+      "filename": "main.go",
+      "code": "package main\n\nimport (\n\t\"flag\"\n\t\"fmt\"\n)\n\nfunc main() {\n\tname := flag.String(\"name\", \"world\", \"name to greet\")\n\tflag.Parse()\n\n\tfmt.Printf(\"[{{project_name}}] Hello, %s!\\n\", *name)\n}\n",
+      "makefile": "BINARY = bin/{{project_name}}\n\n.PHONY: build run clean\n\nbuild:\n\tgo build -o $(BINARY) .\n\nrun:\n\tgo run . --help\n\nclean:\n\trm -rf bin\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "go.mod",
+          "content": "module {{project_name}}\n\ngo 1.22\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA Go CLI application.\n\n## Usage\n\n```sh\ngo run . --name Alice\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": null,
+        "build": "go build -o bin/{{project_name}} .",
+        "run": "go run . --help"
+      }
+    },
+    {
+      "preset": "web",
+      "description": "Go HTTP server starter using net/http.",
+      "filename": "main.go",
+      "code": "package main\n\nimport (\n\t\"encoding/json\"\n\t\"log\"\n\t\"net/http\"\n)\n\nfunc main() {\n\tmux := http.NewServeMux()\n\n\tmux.HandleFunc(\"/\", func(w http.ResponseWriter, r *http.Request) {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\t_ = json.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"message\": \"Welcome to {{project_name}}!\",\n\t\t})\n\t})\n\n\tmux.HandleFunc(\"/health\", func(w http.ResponseWriter, r *http.Request) {\n\t\tw.Header().Set(\"Content-Type\", \"application/json\")\n\t\t_ = json.NewEncoder(w).Encode(map[string]string{\n\t\t\t\"status\": \"ok\",\n\t\t\t\"app\":    \"{{project_name}}\",\n\t\t})\n\t})\n\n\taddr := \":8080\"\n\tlog.Printf(\"{{project_name}} listening on http://localhost%s\", addr)\n\tlog.Fatal(http.ListenAndServe(addr, mux))\n}\n",
+      "makefile": "BINARY = bin/{{project_name}}\n\n.PHONY: build run clean\n\nbuild:\n\tgo build -o $(BINARY) .\n\nrun:\n\tgo run .\n\nclean:\n\trm -rf bin\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "go.mod",
+          "content": "module {{project_name}}\n\ngo 1.22\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA Go net/http web server.\n\n## Run\n\n```sh\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": null,
+        "build": "go build -o bin/{{project_name}} .",
+        "run": "go run ."
+      }
+    }
+  ],
+  "rust": [
+    {
+      "preset": "basic",
+      "description": "Minimal Rust Cargo binary starter with a Makefile.",
+      "filename": "src/main.rs",
+      "code": "fn main() {\n    println!(\"Hello from {{project_name}}!\");\n}\n",
+      "makefile": ".PHONY: build run clean\n\nbuild:\n\tcargo build\n\nrun:\n\tcargo run\n\nclean:\n\tcargo clean\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "Cargo.toml",
+          "content": "[package]\nname = \"{{project_name}}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA basic Rust project.\n\n## Run\n\n```sh\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": null,
+        "build": "cargo build",
+        "run": "cargo run"
+      }
+    },
+    {
+      "preset": "cli",
+      "description": "Zero-dependency Rust CLI starter using std::env::args.",
+      "filename": "src/main.rs",
+      "code": "use std::env;\nuse std::process;\n\nfn print_help(prog: &str) {\n    println!(\"Usage: {prog} [--help] [--name <name>]\");\n}\n\nfn main() {\n    let args: Vec<String> = env::args().collect();\n    let mut name = String::from(\"world\");\n    let mut i = 1;\n\n    while i < args.len() {\n        match args[i].as_str() {\n            \"--help\" | \"-h\" => {\n                print_help(&args[0]);\n                return;\n            }\n            \"--name\" if i + 1 < args.len() => {\n                name = args[i + 1].clone();\n                i += 2;\n            }\n            other => {\n                eprintln!(\"Unknown option: {other}\");\n                print_help(&args[0]);\n                process::exit(1);\n            }\n        }\n    }\n\n    println!(\"[{{project_name}}] Hello, {name}!\");\n}\n",
+      "makefile": ".PHONY: build run clean\n\nbuild:\n\tcargo build\n\nrun:\n\tcargo run -- --help\n\nclean:\n\tcargo clean\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "Cargo.toml",
+          "content": "[package]\nname = \"{{project_name}}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA Rust CLI application.\n\n## Usage\n\n```sh\ncargo run -- --name Alice\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": null,
+        "build": "cargo build",
+        "run": "cargo run -- --help"
+      }
+    },
+    {
+      "preset": "web",
+      "description": "Zero-dependency Rust HTTP server starter using std::net::TcpListener.",
+      "filename": "src/main.rs",
+      "code": "use std::io::{Read, Write};\nuse std::net::{TcpListener, TcpStream};\n\nfn handle_client(mut stream: TcpStream) {\n    let mut buffer = [0u8; 1024];\n    let bytes_read = stream.read(&mut buffer).unwrap_or(0);\n    let request = String::from_utf8_lossy(&buffer[..bytes_read]);\n\n    let body = if request.starts_with(\"GET /health \") {\n        \"{\\\"status\\\":\\\"ok\\\"}\"\n    } else {\n        \"{\\\"message\\\":\\\"Welcome to {{project_name}}!\\\"}\"\n    };\n\n    let response = format!(\n        \"HTTP/1.1 200 OK\\r\\nContent-Type: application/json\\r\\nContent-Length: {}\\r\\nConnection: close\\r\\n\\r\\n{}\",\n        body.len(),\n        body\n    );\n\n    let _ = stream.write_all(response.as_bytes());\n}\n\nfn main() {\n    let addr = \"127.0.0.1:8080\";\n    let listener = TcpListener::bind(addr).expect(\"failed to bind address\");\n    println!(\"{{project_name}} listening on http://{addr}\");\n\n    for stream in listener.incoming().flatten() {\n        handle_client(stream);\n    }\n}\n",
+      "makefile": ".PHONY: build run clean\n\nbuild:\n\tcargo build\n\nrun:\n\tcargo run\n\nclean:\n\tcargo clean\n",
+      "extra_files": [
+        {
+          "dir": "",
+          "filename": "Cargo.toml",
+          "content": "[package]\nname = \"{{project_name}}\"\nversion = \"0.1.0\"\nedition = \"2021\"\n"
+        },
+        {
+          "dir": "",
+          "filename": "README.md",
+          "content": "# {{project_name}}\n\nA Rust HTTP server using `std::net::TcpListener`.\n\n## Run\n\n```sh\nmake run\n```\n"
+        }
+      ],
+      "commands": {
+        "setup": null,
+        "build": "cargo build",
+        "run": "cargo run"
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+# Generated with Antigravity. I was confused if is including __pycache__ is necessary to push then AI help me with this.
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Packaging / virtual environments (helpful once you use setup.py)
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
