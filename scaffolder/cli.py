@@ -10,10 +10,16 @@ with open(JSON_PATH, "r", encoding="utf-8") as file:
     data = json.load(file)
 
 # dynamic function for making the scaffold
-def scaffold(lang, preset, name="project", dir=None, run_setup=False):
+def scaffold(lang, preset, name="project", dir=None, run_setup=False, force=False):
     project_name = name
     project_dir = dir or os.getcwd()
     root_path = os.path.join(project_dir, project_name)
+
+    if os.path.exists(root_path) and os.listdir(root_path) and not force:
+        raise ValueError(
+            f"Target dir already exists and not empty: {root_path} (use --force to overwrite)"
+        )
+
     os.makedirs(root_path, exist_ok=True)
 
     # looking up for preset if valid
@@ -56,6 +62,7 @@ def scaffold(lang, preset, name="project", dir=None, run_setup=False):
     setup_cmd = commands.get("setup")
 
     if run_setup and setup_cmd:
+        setup_cmd = setup_cmd.replace("{{project_name}}", project_name)
         print(f"Running setup: {setup_cmd}")
         subprocess.run(setup_cmd, cwd=root_path, shell=True, check=True)
 
@@ -84,6 +91,7 @@ def main():
     parser.add_argument("-d", "--dir", default=None, help="Target parent directory")
     parser.add_argument("--setup", action="store_true", help="Run setup command automatically")
     parser.add_argument("--list", action="store_true", help="List available languages and presets")
+    parser.add_argument("-f", "--force", action="store_true", help="Overwrite existing files in the target directory")
 
     args = parser.parse_args()
 
@@ -95,7 +103,7 @@ def main():
         parser.error("--lang and --preset are required unless using --list")
 
     try:
-        scaffold(args.lang, args.preset, name=args.name, dir=args.dir, run_setup=args.setup)
+        scaffold(args.lang, args.preset, name=args.name, dir=args.dir, run_setup=args.setup, force=args.force)
     except (ValueError, subprocess.CalledProcessError) as exc:
         parser.exit(1, f"Error: {exc}\n")
 
