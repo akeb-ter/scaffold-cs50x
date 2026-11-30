@@ -15,5 +15,8 @@ setup(
         "console_scripts": [
             "scaffold=scaffolder.cli:main",
         ],
+        "gui_scripts": [
+            "scaffold-gui=scaffolder.gui:launch_gui",
+        ]
     },
 )

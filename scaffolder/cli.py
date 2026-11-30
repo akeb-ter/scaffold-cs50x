@@ -83,8 +83,8 @@ def list_templates():
 
 def main():
     languages = [k for k in data if not k.startswith("_")]
-
     parser = argparse.ArgumentParser(description="Scaffold a starter project")
+    parser.add_argument("--gui", action="store_true", help="Launch the graphical interface")
     parser.add_argument("-l", "--lang", choices=languages, help="Programming language")
     parser.add_argument("-p", "--preset", help="Preset name (e.g. basic, cli, web, project)")
     parser.add_argument("-n", "--name", default="project", help="Project name")
@@ -94,6 +94,11 @@ def main():
     parser.add_argument("-f", "--force", action="store_true", help="Overwrite existing files in the target directory")
 
     args = parser.parse_args()
+
+    if args.gui:
+        from .gui import launch_gui
+        launch_gui()
+        return
 
     if args.list:
         list_templates()
